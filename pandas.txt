@@ -209,8 +209,6 @@ sensor_data['Temperature'].plot(
     kind = 'line',
     title = 'Temperature sensus'
 )
-
-# histogram
 # #Histogram - Distribution of temperature
 sensor_data['Temperature'].plot(
     kind = 'hist',
