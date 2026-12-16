@@ -113,3 +113,107 @@ print("Average Revenue per order: ",df["Revenue"].mean())
 print("Highest Order Revenue: ",df["Revenue"].max())
 print("Lowest Order Revenue: ",df["Revenue"].min())
 print("Total Orders: ",df["OrderID"].count())
+
+#16/12/2026
+# 16/12/26
+# combining datasets
+# concat and merge
+
+# concatenating dataframes
+
+group1=pd.DataFrame({
+    "Name":["Swara","Bharat"],
+    "Marks":[85,78]
+})
+group2=pd.DataFrame({
+    "Name":["Charu","Dev"],
+    "Marks":[65,95]
+})
+combined=pd.concat(
+    [group1,group2],
+    ignore_index=True
+)
+print(combined)
+
+# merging two dataframes
+student=pd.DataFrame({
+    "Rno":[101,102,103],
+    "Name":["Ashish","Charu","Dev"]
+})
+marks=pd.DataFrame({
+    "Rno":[101,102,103],
+    "Python":[78,65,85],
+    "DSA":[87,84,96],
+    "NTI":[74,65,70]
+})
+result=pd.merge(
+    student,
+    marks,
+    on="Rno" # merge both DataFrames using the common column Rno
+)
+print(result)
+
+# inner join
+# Returns only matching records from both DataFrames
+r1=pd.merge(student,marks,on="Rno",how="inner")
+print(r1)
+
+# left join
+# Returns all records from the left DataFrame and matching records from the right DataFrame
+r2=pd.merge(student,marks,on="Rno",how="left")
+print(r2)
+
+# outer join
+# Returns all records from both DataFrames, whether matching or not
+r3=pd.merge(student,marks,on="Rno",how="outer")
+print(r3)
+# data and time data
+# create a date column
+sensor_data=pd.DataFrame({
+    "Date":[
+        "2026-12-01 09:00",
+        "2026-12-01 10:00",
+        "2026-12-01 11:00",
+        "2026-12-02 09:00",
+        "2026-12-02 10:00"
+    ],
+    "Temperature":[25,30,31,29,31],
+    "Humidity":[65,60,58,63,61]
+})
+sensor_data["Date"]=pd.to_datetime(sensor_data["Date"])
+print(sensor_data)
+
+# extract date components
+sensor_data["Day"]=sensor_data["Date"].dt.day
+sensor_data["Hour"]=sensor_data["Date"].dt.hour
+sensor_data["Month"]=sensor_data["Date"].dt.month
+sensor_data["Year"]=sensor_data["Date"].dt.year
+print(sensor_data)
+
+# daily average temperature
+sensor_data["Dateonly"]=sensor_data["Date"].dt.date
+daily_avg=sensor_data.groupby(
+    "Dateonly"
+)["Temperature"].mean()
+print(daily_avg)
+# graph database
+# graph database
+df.groupby("Product")["Revenue"].sum().plot(
+    kind="bar",
+    title="Product wise Revenue"
+)
+
+# line chart
+# tempearture variation
+sensor_data['Temperature'].plot(
+    kind = 'line',
+    title = 'Temperature sensus'
+)
+
+# histogram
+# #Histogram - Distribution of temperature
+sensor_data['Temperature'].plot(
+    kind = 'hist',
+    title = 'Temperature distribution',
+    bins=5
+)
