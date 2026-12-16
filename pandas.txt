@@ -252,3 +252,56 @@ plt.title("Distribution of students marks")
 plt.xlabel("Marks")
 plt.ylabel("Frequency")
 plt.show()
+
+matplot and pandas
+import pandas as pd
+import matplotlib.pyplot as plt
+#Read sales dataset
+df=pd.read_csv("sales.csv")
+print(df.head())
+df["revenue"]=df["Quantity"] * df["Price"]
+print(df)
+cat_revenue=df.groupby("Category")["revenue"].sum()
+print(cat_revenue)
+#Visulization
+cat_revenue.plot(
+    kind="bar",
+    color="skyblue",
+    edgecolor="black"
+)
+plt.title("Category wise revenue")
+plt.xlabel("Category")
+plt.ylabel("Revenue")
+plt.xticks(rotation=30)
+plt.show()
+# Pie chart
+cat_qty = df.groupby("Category")["Quantity"].sum()
+plt.pie(
+    cat_qty,
+    labels=cat_qty.index,
+    autopct="%1.1f%%",
+    startangle=90
+)
+plt.title("Category wise quantity sold")
+plt.show()
+#histogram - product price distibution
+plt.hist(
+    df["Price"],
+    bins=6,
+    color="purple",
+    edgecolor="pink"
+)
+plt.title("Distribution of product price")
+plt.xlabel("Product price")
+plt.ylabel("No of product")
+plt.show()
+# Compare category summary wise quantity and revenue
+cat_summary[["Total_Quantity", "Total_revenue"]].plot(
+    kind="bar",
+    subplots=True,
+    layout=(1,2),
+    figsize=(12,5),
+    legend=False
+)
+plt.tight_layout()
+plt.show()
