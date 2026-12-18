@@ -1,0 +1,54 @@
+text = """
+My name is Priya.
+My email is priya@gmail.com
+Contact me at 5678999908
+My alternate no is 6545678900
+"""
+
+text = "Call me at 5678999908 or 6545678900"
+numbers = []
+for word in text.split():
+    if word.isdigit():
+        numbers.append(word)
+print(numbers)
+
+import re
+text = "My contact number is 75A72898700"
+result = re.findall(r'\d+',text) 
+print(result)
+
+import re
+text = "My contact number is 7572898700"
+result = re.findall(r'\d+',text)
+print(result)
+
+import re
+text = "Python is powerful"
+print(re.findall("Python",text))
+print(re.findall("power",text))
+
+text = "a aa aaa aaaa aaaaa b ab abb"
+print(re.findall(r'a*',text))
+print(re.findall(r'a+',text))
+print(re.findall(r'a?',text))
+
+text = "PyThon123 Java456 C++"
+print(re.findall(r'[A-Z]',text))
+print(re.findall(r'[0-9]',text))
+print(re.findall(r'[A-Za-z]+',text)) 
+
+text = "I like Python and Java"
+pattern1=r"Java|Python"
+print(re.findall(pattern1,text))
+
+text = '2025-12-16'
+pattern = r"(\d{4})-(\d{2})-(\d{2})"
+result = re.search(pattern,text)
+if result:
+    print(result.group(0))
+    print(result.group(1))
+    print(result.group(2))
+    print(result.group(3))
+
+text = "cat category scatter cat"
+print(re.findall(r'\bcat\b',text)) #boundaries
