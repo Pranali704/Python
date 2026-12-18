@@ -52,3 +52,39 @@ if result:
 
 text = "cat category scatter cat"
 print(re.findall(r'\bcat\b',text)) #boundaries
+
+#tech2 : greedy and non greedy matching
+text = "<p>Hello</p><p>World</p>"
+print(re.findall(r'<.*>',text))
+print(re.findall(r'<.*?>',text))
+
+Greedy Matching and Non-Greedy matching
+
+text = "Pythonlang PYTHON python"
+print(re.findall(r'python',text,re.IGNORECASE))
+
+import re
+text = "Python is easy.Python is powerfull."
+print(re.search(r'Python',text))
+print(re.findall(r'Python',text))
+print(re.sub(r'Python','Java',text))
+print(re.split(r'\s+',text))
+
+#we want to extract only 100 and 300
+import re
+text = "100 USD, 200 INR, 300 USD"
+pattern = r"\d+(?= USD)"
+print(re.findall(pattern,text))
+
+#we want to extract only 100 and 300
+import re
+text = "100 USD, 200 INR, 300 USD"
+pattern = r"\d+(?= INR)"
+print(re.findall(pattern,text))
+
+#we want to extract only 100 and 300
+import re
+text = "100 USD, 200 INR, 300 USD"
+pattern = r"\d+(?=)"
+print(re.findall(pattern,text))
+
